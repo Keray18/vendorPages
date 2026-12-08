@@ -16,8 +16,9 @@ const LABELS = {
 };
 const slug = window.location.pathname.replace(/^\/+|\/+$/g, "").toLowerCase();
 const isQuestionnaire = /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug);
-const label = LABELS[slug] ?? slug.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+const labelFor = (s) =>
+  LABELS[s] ?? s.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 
 createRoot(document.getElementById("root")).render(
-  isQuestionnaire ? <Questionnaire slug={slug} label={label} /> : <RegistrationForm />
+  isQuestionnaire ? <Questionnaire slug={slug} label={labelFor(slug)} /> : <RegistrationForm />
 );
