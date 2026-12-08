@@ -1,0 +1,18 @@
+{
+  "name": "registration-server",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env index.js",
+    "dev": "node --env-file=.env --watch index.js",
+    "migrate": "node --env-file=.env scripts/migrate.js",
+    "invite": "node --env-file=.env scripts/create-invitation.js",
+    "set-state": "node --env-file=.env scripts/set-state.js",
+    "seed:questionnaire": "node --env-file=.env scripts/seed-questionnaire.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.12.0"
+  }
+}

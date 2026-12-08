@@ -1,0 +1,5 @@
+node_modules
+dist
+server/registrations.json
+.env
+.env.example
