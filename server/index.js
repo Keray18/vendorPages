@@ -8,6 +8,26 @@ const app = express();
 app.use(express.json({ limit: "200kb" }));
 app.use((req, res, next) => { res.set("Cache-Control", "no-store"); next(); });
 
+// CORS: the deployed frontend (and any extra origins in CORS_ORIGINS, comma-separated) may call the API.
+const ALLOWED_ORIGINS = new Set([
+  "https://client-livid-iota-80.vercel.app",
+  "http://localhost:5173",
+  ...(process.env.CORS_ORIGINS ?? "").split(",").map((o) => o.trim().replace(/\/+$/, "")).filter(Boolean),
+]);
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && ALLOWED_ORIGINS.has(origin)) {
+    res.set({
+      "Access-Control-Allow-Origin": origin,
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+      Vary: "Origin",
+    });
+  }
+  if (req.method === "OPTIONS") return res.sendStatus(204);
+  next();
+});
+
 const wrap = (fn) => (req, res) => fn(req, res).catch((e) => {
   console.error(e);
   res.status(500).json({ error: "Server error. Please try again." });
