@@ -4,8 +4,10 @@ import RegistrationForm from "./RegistrationForm.jsx";
 import Questionnaire from "./Questionnaire.jsx";
 import "./styles.css";
 
-// "/" is the vendor registration form. Each industry has its own questionnaire page.
-const PAGES = {
+// "/" is the vendor registration form. Any "/<industry-slug>" is a questionnaire page;
+// the server decides whether the slug is a real industry (UNKNOWN_INDUSTRY otherwise).
+// Known labels are listed here only for nicer display before the vendor is identified.
+const LABELS = {
   university: "University",
   "banking-financial-services": "Banking & Financial Services",
   "healthcare-pharmaceuticals": "Healthcare & Pharmaceuticals",
@@ -13,7 +15,9 @@ const PAGES = {
   "ecommerce-retail": "E-commerce & Retail",
 };
 const slug = window.location.pathname.replace(/^\/+|\/+$/g, "").toLowerCase();
+const isQuestionnaire = /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug);
+const label = LABELS[slug] ?? slug.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
 
 createRoot(document.getElementById("root")).render(
-  slug in PAGES ? <Questionnaire slug={slug} label={PAGES[slug]} /> : <RegistrationForm />
+  isQuestionnaire ? <Questionnaire slug={slug} label={label} /> : <RegistrationForm />
 );
